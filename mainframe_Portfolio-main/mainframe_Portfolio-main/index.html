@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anushree S — Software Developer</title>
+<meta name="description" content="Anushree S — Software Developer at IBM, building agentic AI on a foundation of mainframes and embedded systems.">
+<meta name="theme-color" content="#031218">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#031218;
+  --pearl:#eaf6f3;
+  --mist:#9cc3c1;
+  --aqua:#7ff0e0;
+  --line:rgba(234,246,243,.14);
+  --glass:rgba(10,40,48,.38);
+  --serif:"Instrument Serif",Georgia,serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --gut:clamp(16px,4vw,56px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{background:var(--ink)}
+body{background:var(--ink) radial-gradient(120% 80% at 70% 0%,#0b3a44 0%,#031218 60%);color:var(--pearl);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--aqua);color:var(--ink)}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:4px;border-radius:4px}
+
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main,nav,.gauge{position:relative;z-index:2}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;text-align:center;clip-path:inset(0 0 0 0)}
+.vessel{width:132px;height:132px;border-radius:50%;border:1px solid var(--line);position:relative;overflow:hidden;margin:0 auto 28px}
+.vessel .water{position:absolute;left:-50%;width:200%;height:200%;top:calc(100% - var(--p,0) * 1%);border-radius:42%;background:linear-gradient(#7ff0e0,#1f8f92);animation:spin 7s linear infinite;transition:top .2s linear}
+.vessel .water.b{border-radius:38%;opacity:.45;animation-duration:11s;margin-top:-6px}
+.vessel span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;mix-blend-mode:difference;color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loader-name{font-family:var(--serif);font-size:clamp(28px,4vw,40px);font-style:italic}
+.loader-sub{font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);margin-top:6px}
+.enter{display:flex;gap:12px;justify-content:center;margin-top:34px;opacity:0;pointer-events:none;transition:opacity .6s}
+.enter.on{opacity:1;pointer-events:auto}
+.btn{font:500 13px/1 var(--sans);letter-spacing:.06em;padding:15px 22px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--pearl);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.btn.primary{background:var(--pearl);color:var(--ink);border-color:var(--pearl)}
+.btn:hover{background:var(--aqua);color:var(--ink);border-color:var(--aqua)}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:22px var(--gut);z-index:20;mix-blend-mode:normal}
+nav::before{content:"";position:absolute;inset:0 0 -30px;background:linear-gradient(rgba(3,18,24,.75),rgba(3,18,24,0));pointer-events:none;z-index:-1}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.logo{font-family:var(--serif);font-size:26px;font-style:italic;letter-spacing:-.02em}
+.links{display:flex;gap:28px;align-items:center}
+.links a{position:relative;color:var(--mist);transition:color .3s}
+.links a:hover{color:var(--pearl)}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--aqua);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.sound{display:flex;align-items:center;gap:10px;background:none;border:1px solid var(--line);border-radius:999px;padding:9px 14px;color:var(--pearl);cursor:pointer}
+.bars{display:flex;gap:2px;align-items:flex-end;height:12px}
+.bars i{width:2px;height:3px;background:var(--aqua);border-radius:1px;transition:height .3s}
+.sound[aria-pressed="true"] .bars i{animation:eq 1s ease-in-out infinite}
+.sound[aria-pressed="true"] .bars i:nth-child(2){animation-delay:-.3s}
+.sound[aria-pressed="true"] .bars i:nth-child(3){animation-delay:-.6s}
+.sound[aria-pressed="true"] .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+
+/* ---------- depth gauge ---------- */
+.gauge{position:fixed;right:calc(var(--gut) - 8px);top:50%;transform:translateY(-50%);z-index:15;display:flex;gap:14px;align-items:center;pointer-events:none}
+.gauge .rail{width:1px;height:180px;background:var(--line);position:relative}
+.gauge .fill{position:absolute;top:0;left:0;width:1px;height:100%;background:var(--aqua);transform-origin:top;transform:scaleY(0)}
+.gauge .dot{position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua);top:0}
+.gauge .read{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--mist)}
+.gauge .read b{color:var(--pearl);font-weight:500}
+
+/* ---------- layout ---------- */
+section{position:relative;padding:0 var(--gut)}
+.wrap{max-width:1320px;margin:0 auto}
+.label{display:flex;gap:18px;align-items:center;color:var(--mist);margin-bottom:48px}
+.label::before{content:"";width:40px;height:1px;background:var(--aqua)}
+
+/* hero */
+#hero{min-height:100svh;display:flex;align-items:center}
+.hero-in{width:100%;max-width:1320px;margin:0 auto;padding-top:80px}
+.eyebrow{color:var(--mist);margin-bottom:22px;display:flex;gap:14px;flex-wrap:wrap}
+.eyebrow span{display:inline-flex;align-items:center;gap:8px}
+.eyebrow .live{width:6px;height:6px;border-radius:50%;background:var(--aqua);box-shadow:0 0 10px var(--aqua);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(76px,15vw,240px);line-height:.86;letter-spacing:-.035em;filter:url(#liquid)}
+h1 .row{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .row.i{font-style:italic;padding-left:.9em;color:var(--aqua)}
+h1 .ch{display:inline-block;will-change:transform}
+.hero-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:44px;flex-wrap:wrap}
+.hero-foot p{max-width:420px;font-size:clamp(16px,1.4vw,19px);color:var(--mist)}
+.hero-foot p em{font-family:var(--serif);font-size:1.2em;color:var(--pearl)}
+.cue{display:flex;align-items:center;gap:12px;color:var(--mist)}
+.cue .drop{width:22px;height:34px;border:1px solid var(--line);border-radius:12px;position:relative}
+.cue .drop::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:var(--aqua);animation:fall 1.8s infinite}
+@keyframes fall{0%{transform:translateY(0);opacity:1}80%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+
+/* about */
+#about{padding-top:22vh;padding-bottom:16vh}
+.statement{font-family:var(--serif);font-size:clamp(34px,5.2vw,78px);line-height:1.06;letter-spacing:-.02em;max-width:1150px}
+.statement .w{display:inline-block;opacity:.14}
+.statement em{color:var(--aqua)}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:90px}
+.skill{border:1px solid var(--line);border-radius:22px;padding:30px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;overflow:hidden;transition:border-color .4s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.skill:hover{border-color:rgba(127,240,224,.5);transform:translateY(-6px)}
+.skill::before{content:"";position:absolute;inset:auto -20% -120% -20%;height:200%;border-radius:45%;background:radial-gradient(closest-side,rgba(127,240,224,.18),transparent);transition:bottom .8s cubic-bezier(.2,.8,.2,1)}
+.skill:hover::before{bottom:-60%}
+.skill .n{color:var(--aqua)}
+.skill h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin:44px 0 10px}
+.skill p{color:var(--mist);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border-top:1px solid var(--line)}
+.stat{padding:28px 0 0}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(48px,6vw,84px);line-height:1;letter-spacing:-.03em}
+.stat span{color:var(--mist)}
+
+/* marquee */
+.band{padding:9vh 0;overflow:hidden;position:relative;z-index:2}
+.band .track-m{display:flex;width:max-content;animation:marq 38s linear infinite}
+.band .track-m span{font-family:var(--serif);font-style:italic;font-size:clamp(60px,10vw,150px);line-height:1;padding-right:.5em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(234,246,243,.4)}
+.band .track-m span b{font-weight:400;color:var(--pearl);-webkit-text-stroke:0}
+@keyframes marq{to{transform:translateX(-50%)}}
+.band .skew{will-change:transform}
+
+/* work */
+#work{padding-top:12vh;padding-bottom:16vh}
+.jobs{border-top:1px solid var(--line)}
+.job{position:relative;display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:baseline;padding:34px 0;overflow:hidden}
+.job::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);transform-origin:left}
+.job::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(127,240,224,.14),rgba(127,240,224,0));transform:translateX(-101%);transition:transform .7s cubic-bezier(.2,.8,.2,1);z-index:-1}
+.job:hover::before{transform:translateX(0)}
+.job .when{color:var(--mist)}
+.job h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,4.4vw,64px);line-height:1;letter-spacing:-.02em;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.job:hover h3{transform:translateX(14px)}
+.job .roles{margin-top:10px;display:flex;flex-direction:column;gap:2px;color:var(--mist);font-size:15px}
+.job .roles b{color:var(--pearl);font-weight:500}
+.job .where{color:var(--mist);text-align:right}
+.job.now h3 em{font-size:.38em;font-style:normal;font-family:var(--mono);letter-spacing:.16em;vertical-align:middle;color:var(--ink);background:var(--aqua);padding:5px 9px;border-radius:999px;margin-left:14px;text-transform:uppercase}
+.edu{display:grid;grid-template-columns:200px 1fr;gap:24px;margin-top:70px;padding:34px;border:1px solid var(--line);border-radius:22px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.edu h4{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3vw,40px);line-height:1.1}
+.edu p{color:var(--mist)}
+
+/* projects */
+#projects{padding:0;overflow:hidden}
+.proj-head{padding:14vh var(--gut) 0;max-width:1320px;margin:0 auto}
+.proj-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7vw,110px);line-height:.95;letter-spacing:-.03em}
+.proj-head h2 em{color:var(--aqua)}
+.hscroll{height:100svh;display:flex;align-items:center}
+.track{display:flex;gap:22px;padding:0 var(--gut);will-change:transform}
+.card{flex:0 0 auto;width:min(420px,82vw);height:min(520px,66svh);border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);position:relative;overflow:hidden;transition:border-color .4s}
+.card:hover{border-color:rgba(127,240,224,.55)}
+.card.feat{width:min(720px,88vw)}
+.card .top{display:flex;justify-content:space-between;color:var(--mist)}
+.card .lang{display:inline-flex;align-items:center;gap:8px}
+.card .lang i{width:8px;height:8px;border-radius:50%}
+.card h3{font-family:var(--serif);font-weight:400;font-size:clamp(40px,4vw,58px);line-height:.98;letter-spacing:-.02em;margin-top:auto}
+.card p{color:var(--mist);margin-top:14px;max-width:46ch;font-size:15px}
+.card .go{margin-top:24px;display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:12px 18px;border-radius:999px;border:1px solid var(--line);transition:background .3s,color .3s}
+.card:hover .go{background:var(--pearl);color:var(--ink)}
+.card .orb{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.35),rgba(127,240,224,.12) 40%,transparent 70%);filter:blur(2px);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.card:hover .orb{transform:translate(-30px,30px) scale(1.15)}
+.versions{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.versions span{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mist);transition:background .3s,color .3s}
+.card.feat:hover .versions span{border-color:rgba(127,240,224,.35)}
+.versions span:hover{background:var(--aqua);color:var(--ink)}
+.card.end{background:transparent;border-style:dashed;justify-content:center;align-items:flex-start}
+.card.end h3{margin-top:0}
+
+/* contact */
+#contact{min-height:100svh;padding-top:18vh;padding-bottom:40px;display:flex;flex-direction:column}
+.big{font-family:var(--serif);font-weight:400;font-size:clamp(64px,13vw,210px);line-height:.88;letter-spacing:-.04em}
+.big .row{display:block;overflow:hidden}
+.big .row span{display:inline-block}
+.big em{color:var(--aqua)}
+.mail{display:inline-flex;align-items:center;gap:16px;margin-top:56px;font-size:clamp(18px,2.4vw,32px);border-bottom:1px solid var(--line);padding-bottom:10px;transition:color .3s,border-color .3s;word-break:break-all}
+.mail:hover{color:var(--aqua);border-color:var(--aqua)}
+.socials{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+footer{margin-top:auto;padding-top:90px;display:flex;justify-content:space-between;gap:20px;color:var(--mist);flex-wrap:wrap;align-items:center}
+footer button{background:none;border:0;color:var(--pearl);cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(234,246,243,.55);border-radius:50%;pointer-events:none;z-index:60;transition:width .35s,height .35s,margin .35s,background .35s,border-color .35s;display:none}
+.cursor.hot{width:72px;height:72px;margin:-36px 0 0 -36px;background:rgba(127,240,224,.12);border-color:var(--aqua)}
+@media (pointer:fine){.cursor{display:block}}
+
+/* responsive */
+@media (max-width:1200px){.gauge{display:none}}
+@media (max-width:900px){
+  .links a{display:none}
+  .skills{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .job{grid-template-columns:1fr;gap:6px}
+  .job .where{text-align:left}
+  .edu{grid-template-columns:1fr}
+  .hscroll{height:auto;padding:60px 0 10vh}
+  .track{flex-direction:column;padding:0 var(--gut)}
+  .card,.card.feat{width:100%;height:auto;min-height:340px}
+  h1 .row.i{padding-left:.4em}
+  h1{font-size:23vw}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  h1{filter:none}
+  .statement .w{opacity:1}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- liquid text filter -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="liquid" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="2" seed="4"/>
+    <feDisplacementMap id="disp" in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="cursor" aria-hidden="true"></div>
+
+<div id="loader" role="dialog" aria-label="Loading">
+  <div>
+    <div class="vessel" aria-hidden="true"><div class="water"></div><div class="water b"></div><span id="pct">000</span></div>
+    <div class="loader-name">Anushree S</div>
+    <div class="loader-sub">Filling the water</div>
+    <div class="enter" id="enter">
+      <button class="btn primary" id="withSound">Dive in · with sound</button>
+      <button class="btn" id="noSound">In silence</button>
+    </div>
+  </div>
+</div>
+
+<nav aria-label="Primary">
+  <a href="#hero" class="logo" data-to="#hero" aria-label="Back to top">as.</a>
+  <div class="links mono">
+    <a href="#about" data-to="#about">About</a>
+    <a href="#work" data-to="#work">Work</a>
+    <a href="#projects" data-to="#projects">Projects</a>
+    <a href="#contact" data-to="#contact">Contact</a>
+    <button class="sound mono" id="soundBtn" aria-pressed="false" aria-label="Toggle music: in the pool" title="Now playing — in the pool">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="soundTxt">Sound off</span>
+    </button>
+  </div>
+</nav>
+
+<div class="gauge mono" aria-hidden="true">
+  <div class="rail"><div class="fill"></div><div class="dot"></div></div>
+  <div class="read"><b id="depthM">0000 m</b> &nbsp;·&nbsp; <span id="depthZ">Surface</span></div>
+</div>
+
+<main>
+  <section id="hero" data-zone="Surface">
+    <div class="hero-in">
+      <div class="eyebrow mono"><span><i class="live"></i>Software Developer @ IBM</span><span>Bengaluru, India</span></div>
+      <h1 aria-label="Anushree S."><span class="row" aria-hidden="true">Anushree</span><span class="row i" aria-hidden="true">S.</span></h1>
+      <div class="hero-foot">
+        <p>Building <em>agentic AI</em> on a foundation of mainframes and circuits — systems that plan, remember and act.</p>
+        <div class="cue mono"><span class="drop"></span>Scroll to dive</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" data-zone="Shallows">
+    <div class="wrap">
+      <div class="label mono">01 — About</div>
+      <p class="statement split">I started with <em>circuits</em> and embedded systems, learned how enterprises run on <em>mainframes</em> at IBM, and now I build <em>AI agents</em> that think in steps, keep memory, and ask before they act.</p>
+      <div class="skills">
+        <article class="skill reveal"><div class="n mono">/01</div><h3>Agentic AI Development</h3><p>Local LLM agents with tools, planning, memory, RAG and multi-agent routing.</p></article>
+        <article class="skill reveal"><div class="n mono">/02</div><h3>IBM Mainframe</h3><p>Enterprise systems work as a Software Developer at IBM, Bengaluru.</p></article>
+        <article class="skill reveal"><div class="n mono">/03</div><h3>Embedded Systems</h3><p>Where it began — a BE in Electronics &amp; Communication Engineering.</p></article>
+      </div>
+      <div class="stats">
+        <div class="stat reveal"><b data-count="11">0</b><span class="mono">Months at IBM</span></div>
+        <div class="stat reveal"><b data-count="4">0</b><span class="mono">Internships</span></div>
+        <div class="stat reveal"><b data-count="12">0</b><span class="mono">Agent versions</span></div>
+        <div class="stat reveal"><b data-count="6">0</b><span class="mono">Public repos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-hidden="true">
+    <div class="skew"><div class="track-m">
+      <span><b>Agentic AI</b> · IBM Mainframe · <b>Embedded</b> · Python · Java · React ·</span>
+      <span><b>Agentic AI</b> · IBM Mainframe · <b>Embedded</b> · Python · Java · React ·</span>
+    </div></div>
+  </div>
+
+  <section id="work" data-zone="Reef">
+    <div class="wrap">
+      <div class="label mono">02 — Experience</div>
+      <div class="jobs">
+        <div class="job now reveal">
+          <div class="when mono">Jan 2026 — Now</div>
+          <div><h3>IBM<em>Current</em></h3>
+            <div class="roles"><span><b>Software Developer</b> · Jul 2026 — Present</span><span>Software Developer Intern · Jan 2026 — Jul 2026</span></div></div>
+          <div class="where mono">Bengaluru</div>
+        </div>
+        <div class="job reveal">
+          <div class="when mono">Jul 2024</div>
+          <div><h3>PUMO Technovation</h3><div class="roles"><span><b>Intern</b> · 1 month</span></div></div>
+          <div class="where mono">Hosur</div>
+        </div>
+        <div class="job reveal">
+          <div class="when mono">May 2024</div>
+          <div><h3>Titan Company</h3><div class="roles"><span><b>Intern</b> · 1 month</span></div></div>
+          <div class="where mono">Hosur</div>
+        </div>
+        <div class="job reveal">
+          <div class="when mono">Mar — Apr 2024</div>
+          <div><h3>Qmax Test Equipments</h3><div class="roles"><span><b>Intern</b> · 2 months</span></div></div>
+          <div class="where mono">Chennai</div>
+        </div>
+      </div>
+      <div class="edu reveal">
+        <div class="mono" style="color:var(--mist)">Education</div>
+        <div><h4>St. Joseph's College of Engineering</h4><p>Bachelor of Engineering — Electronics &amp; Communication · 2022 — 2026</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" data-zone="Trench">
+    <div class="proj-head">
+      <div class="label mono">03 — Selected Projects</div>
+      <h2>Things built<br>in the <em>deep end.</em></h2>
+    </div>
+    <div class="hscroll">
+      <div class="track">
+        <article class="card feat">
+          <div class="orb"></div>
+          <div class="top mono"><span>P/01 · Featured</span><span class="lang"><i style="background:#3572A5"></i>Python</span></div>
+          <h3>Agent-Builder</h3>
+          <p>Watch an AI agent evolve from chatbot to autonomous system — twelve versions on a local LLM with Ollama, each adding one capability.</p>
+          <div class="versions">
+            <span>01 local agent</span><span>02 file reading</span><span>03 file creation</span><span>04 planning</span><span>05 tool system</span><span>06 memory</span><span>07 human approval</span><span>08 reflection</span><span>09 RAG</span><span>10 routing</span><span>11 multi-agent</span><span>12 agent builder</span>
+          </div>
+          <a class="go mono" href="https://github.com/anushree-011/Agentic-AI" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="card">
+          <div class="orb"></div>
+          <div class="top mono"><span>P/02</span><span class="lang"><i style="background:#f1e05a"></i>JavaScript</span></div>
+          <h3>Chatting Web App</h3>
+          <p>A chat application for the web, built with JavaScript.</p>
+          <a class="go mono" href="https://github.com/anushree-011/Chatting_webapp" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="card">
+          <div class="orb"></div>
+          <div class="top mono"><span>P/03</span><span class="lang"><i style="background:#b07219"></i>Java</span></div>
+          <h3>Java Full-Stack</h3>
+          <p>Full-stack Java projects including a bus reservation system and a login &amp; registration flow.</p>
+          <a class="go mono" href="https://github.com/anushree-011/Java-project" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="card">
+          <div class="orb"></div>
+          <div class="top mono"><span>P/04</span><span class="lang"><i style="background:#61dafb"></i>React</span></div>
+          <h3>React Calculator</h3>
+          <p>A calculator built with React components and state.</p>
+          <a class="go mono" href="https://github.com/anushree-011/React-JS" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="card">
+          <div class="orb"></div>
+          <div class="top mono"><span>P/05</span><span class="lang"><i style="background:#3572A5"></i>Python</span></div>
+          <h3>Python Playground</h3>
+          <p>Blackjack, hangman, a Caesar cipher, a silent auction, a password generator and more — fifteen-plus programs.</p>
+          <a class="go mono" href="https://github.com/anushree-011/python-project-basic-level-" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="card">
+          <div class="orb"></div>
+          <div class="top mono"><span>P/06</span><span class="lang"><i style="background:#3572A5"></i>Python</span></div>
+          <h3>Coffee Machine</h3>
+          <p>An intermediate-level coffee machine simulator — orders, resources and payments.</p>
+          <a class="go mono" href="https://github.com/anushree-011/Python-project-intermediate-level-" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="card end">
+          <div class="mono" style="color:var(--mist);margin-bottom:18px">More below the surface</div>
+          <h3>All repos</h3>
+          <a class="go mono" href="https://github.com/anushree-011" target="_blank" rel="noopener">github.com/anushree-011 ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-zone="Abyss">
+    <div class="wrap" style="width:100%">
+      <div class="label mono">04 — Contact</div>
+      <h2 class="big"><span class="row"><span>Let's make</span></span><span class="row"><span><em>waves.</em></span></span></h2>
+      <a class="mail" href="mailto:anushreesrinivasa11@gmail.com">anushreesrinivasa11@gmail.com <span aria-hidden="true">→</span></a>
+      <div class="socials">
+        <a class="btn" href="https://www.linkedin.com/in/anushrees-2a120325a" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn" href="https://github.com/anushree-011" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+    <footer class="mono wrap" style="width:100%">
+      <span>© 2026 Anushree S</span>
+      <span>Hosur · Bengaluru</span>
+      <button id="toTop">Resurface ↑</button>
+    </footer>
+  </section>
+</main>
+
+<audio id="music" src="assets/in-the-pool.mp3" loop preload="auto"></audio>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+gsap.registerPlugin(ScrollTrigger);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ================= LOADER ================= */
+let pct = 0, pctTarget = 0, ready = false, loaderDone = false;
+const vessel = $('.vessel'), pctEl = $('#pct');
+const creep = setInterval(() => { if (!ready) pctTarget = Math.min(88, pctTarget + Math.random() * 9); }, 180);
+(function tickLoader(){
+  pct += (pctTarget - pct) * 0.08;
+  vessel.style.setProperty('--p', pct.toFixed(1));
+  pctEl.textContent = String(Math.round(pct)).padStart(3, '0');
+  if (pct < 99.5 && !loaderDone) requestAnimationFrame(tickLoader);
+  else finishLoader();
+})();
+function finishLoader(){
+  if (loaderDone) return; loaderDone = true;
+  vessel.style.setProperty('--p', 100); pctEl.textContent = '100';
+  $('#enter').classList.add('on'); $('.loader-sub').textContent = 'Ready when you are'; $('#withSound').focus();
+}
+
+/* ================= SMOOTH SCROLL ================= */
+let lenis = null;
+if (!reduced) {
+  lenis = new Lenis({ duration: 1.25, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+const scrollTo = target => lenis ? lenis.scrollTo(target, { duration: 2 }) : document.querySelector(target)?.scrollIntoView();
+$$('[data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo(a.dataset.to); }));
+$('#toTop').addEventListener('click', () => lenis ? lenis.scrollTo(0, { duration: 3 }) : scrollTo(0));
+
+/* ================= MUSIC ================= */
+const audio = $('#music'), soundBtn = $('#soundBtn'), soundTxt = $('#soundTxt');
+let actx = null, lowpass = null, wanted = false, fadeTween = null;
+function setupFilter(){
+  // ponytail: depth low-pass needs http(s); file:// media is opaque to Web Audio, so it plays unfiltered there
+  if (actx || location.protocol === 'file:') return;
+  try {
+    actx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = actx.createMediaElementSource(audio);
+    lowpass = actx.createBiquadFilter(); lowpass.type = 'lowpass'; lowpass.frequency.value = 20000;
+    src.connect(lowpass).connect(actx.destination);
+  } catch (e) { actx = null; }
+}
+function play(){
+  wanted = true; setupFilter(); actx?.resume();
+  audio.volume = 0;
+  audio.play().then(() => {
+    fadeTween?.kill(); fadeTween = gsap.to(audio, { volume: 0.55, duration: 2.5, ease: 'sine.out' });
+  }).catch(() => { wanted = false; syncBtn(); });
+  syncBtn();
+}
+function stop(){
+  wanted = false; syncBtn();
+  fadeTween?.kill(); fadeTween = gsap.to(audio, { volume: 0, duration: 0.8, onComplete: () => audio.pause() });
+}
+function syncBtn(){ soundBtn.setAttribute('aria-pressed', wanted); soundTxt.textContent = wanted ? 'Sound on' : 'Sound off'; }
+soundBtn.addEventListener('click', () => wanted ? stop() : play());
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) audio.pause(); else if (wanted) audio.play().catch(() => {});
+});
+
+/* ================= ENTER ================= */
+function enter(withSound){
+  if (withSound) play();
+  const tl = gsap.timeline();
+  tl.to('#loader', { clipPath: 'inset(0 0 100% 0)', duration: 1.3, ease: 'expo.inOut' })
+    .set('#loader', { display: 'none' })
+    .add(heroIntro(), '-=0.7');
+  document.body.classList.remove('locked');
+  lenis?.start();
+}
+$('#withSound').addEventListener('click', () => enter(true));
+$('#noSound').addEventListener('click', () => enter(false));
+
+/* ================= TEXT SPLITS ================= */
+$$('h1 .row').forEach(r => { r.innerHTML = [...r.textContent].map(c => `<span class="ch">${c}</span>`).join(''); });
+$$('.split').forEach(el => {
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(part => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) frag.append(part);
+        else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); }
+      });
+      n.replaceWith(frag);
+    } else if (n.nodeType === 1) { n.classList.add('w'); }
+  });
+  walk(el);
+});
+
+function heroIntro(){
+  const tl = gsap.timeline();
+  if (reduced) return tl;
+  tl.from('h1 .ch', { yPercent: 115, rotate: 6, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: 0.045 })
+    .from('.eyebrow, .hero-foot', { y: 24, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: 0.12 }, '-=1.0')
+    .from('nav', { y: -30, opacity: 0, duration: 1, ease: 'expo.out' }, '<');
+  return tl;
+}
+
+/* ================= SCROLL ANIMATIONS ================= */
+if (!reduced) {
+  // hero drifts up & dissolves
+  gsap.to('.hero-in', { yPercent: -22, opacity: 0, ease: 'none', scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  // statement words surface one by one
+  $$('.split').forEach(el => gsap.to(el.querySelectorAll('.w'), {
+    opacity: 1, stagger: 0.06, ease: 'none',
+    scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true }
+  }));
+
+  // generic reveals
+  ScrollTrigger.batch('.reveal', {
+    start: 'top 88%',
+    onEnter: b => gsap.fromTo(b, { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.1, overwrite: true }),
+  });
+  gsap.set('.reveal', { opacity: 0 });
+
+  // contact headline rises
+  gsap.from('.big .row span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.12, scrollTrigger: { trigger: '#contact', start: 'top 65%' } });
+
+  // marquee skew from scroll velocity
+  const skewTo = gsap.quickTo('.band .skew', 'skewX', { duration: 0.5, ease: 'power3' });
+  ScrollTrigger.create({ onUpdate: self => skewTo(gsap.utils.clamp(-14, 14, self.getVelocity() / -300)) });
+
+  // horizontal projects (desktop)
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const track = $('.track');
+    const dist = () => track.scrollWidth - innerWidth;
+    gsap.to(track, {
+      x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.hscroll', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true }
+    });
+  });
+}
+
+// counters
+$$('[data-count]').forEach(el => {
+  const n = +el.dataset.count, o = { v: 0 };
+  ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () =>
+    gsap.to(o, { v: n, duration: reduced ? 0 : 2, ease: 'expo.out', onUpdate: () => el.textContent = String(Math.round(o.v)).padStart(2, '0') }) });
+});
+
+// depth gauge
+const MAX_DEPTH = 1180;
+const state = { depth: 0, vel: 0, zone: 'hero' };
+ScrollTrigger.create({
+  start: 0, end: 'max',
+  onUpdate: self => {
+    state.depth = self.progress;
+    state.vel = Math.min(1, Math.abs(self.getVelocity()) / 3000);
+    $('#depthM').textContent = String(Math.round(self.progress * MAX_DEPTH)).padStart(4, '0') + ' m';
+    gsap.set('.gauge .fill', { scaleY: self.progress });
+    gsap.set('.gauge .dot', { top: self.progress * 180 - 3 });
+    if (lowpass) lowpass.frequency.setTargetAtTime(20000 * Math.pow(0.09, self.progress), actx.currentTime, 0.25);
+  }
+});
+$$('section[data-zone]').forEach(sec => ScrollTrigger.create({
+  trigger: sec, start: 'top 55%', end: 'bottom 55%',
+  onToggle: s => { if (s.isActive) { state.zone = sec.id; $('#depthZ').textContent = sec.dataset.zone; } }
+}));
+
+/* ================= CURSOR ================= */
+const cur = $('.cursor');
+if (matchMedia('(pointer:fine)').matches) {
+  const cx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), cy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+  addEventListener('pointermove', e => { cx(e.clientX); cy(e.clientY); });
+  $$('a, button, .card, .skill').forEach(el => {
+    el.addEventListener('pointerenter', () => cur.classList.add('hot'));
+    el.addEventListener('pointerleave', () => cur.classList.remove('hot'));
+  });
+}
+
+/* ================= LIQUID HEADLINE ================= */
+const turb = $('#turb'), disp = $('#disp');
+let liquidBoost = 0;
+$('h1').addEventListener('pointermove', () => liquidBoost = 1);
+
+/* ================= WEBGL: WATER + GLASS DROPLET ================= */
+const canvas = $('#gl');
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+} catch (e) { renderer = null; }
+
+if (renderer) {
+  const mobile = innerWidth < 900;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 1.75));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 50);
+  camera.position.set(0, 0, 6);
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+  const FOV = THREE.MathUtils.degToRad(35 / 2);
+  const PLANE_Z = -4, PLANE_DIST = 6 - PLANE_Z;
+  let halfH = PLANE_DIST * Math.tan(FOV), halfW = halfH * camera.aspect;
+  let halfH0 = 6 * Math.tan(FOV), halfW0 = halfH0 * camera.aspect;
+
+  /* --- water background --- */
+  const ripples = Array.from({ length: 8 }, () => new THREE.Vector4(0, 0, -100, 0));
+  const waterMat = new THREE.ShaderMaterial({
+    toneMapped: false,
+    uniforms: { uTime: { value: 0 }, uDepth: { value: 0 }, uSize: { value: new THREE.Vector2(1, 1) }, uRip: { value: ripples } },
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }`,
+    fragmentShader: `
+      uniform float uTime, uDepth; uniform vec2 uSize; uniform vec4 uRip[8]; varying vec2 vUv;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+      float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);
+        return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+      float fbm(vec2 p){ float v=0., a=.5; for(int i=0;i<5;i++){ v+=a*noise(p); p=p*2.03+vec2(1.7,9.2); a*=.5; } return v; }
+      float caustic(vec2 p, float t){
+        vec2 i = p; float c = 1.; float inten = .005;
+        for(int n=0;n<4;n++){
+          float tt = t * (1. - (3.5 / float(n+1)));
+          i = p + vec2(cos(tt - i.x) + sin(tt + i.y), sin(tt - i.y) + cos(tt + i.x));
+          c += 1. / length(vec2(p.x / (sin(i.x + tt) / inten), p.y / (cos(i.y + tt) / inten)));
+        }
+        c /= 4.; c = 1.17 - pow(c, 1.4); return min(pow(abs(c), 8.), 1.6);
+      }
+      void main(){
+        vec2 p = (vUv - .5) * uSize;
+        vec2 off = vec2(0.); float rip = 0.;
+        for(int k=0;k<8;k++){
+          vec4 r = uRip[k]; float age = uTime - r.z;
+          if(age < 0. || age > 3.5) continue;
+          vec2 dv = p - r.xy; float d = length(dv); float front = age * 1.15;
+          float w = sin((d - front) * 14.) * exp(-pow((d - front) * 2.4, 2.)) * exp(-age * 1.15) * r.w;
+          off += dv / (d + 1e-3) * w * .06; rip += w;
+        }
+        float t = uTime;
+        vec2 q = p * .35 + off;
+        float flow = fbm(q * 1.6 + vec2(t * .04, -t * .06) + fbm(q * 2. + t * .05));
+        float ca = caustic(p * .75 + flow * 1.6 + off * 4., t * .32);
+        vec3 deep = mix(vec3(.012,.11,.14), vec3(.003,.016,.03), uDepth);
+        vec3 shal = mix(vec3(.03,.19,.22), vec3(.015,.065,.095), uDepth);
+        float g = smoothstep(-.5, .95, vUv.y + (flow - .5) * .45);
+        vec3 col = mix(deep, shal, g);
+        vec3 tint = mix(vec3(.62,.98,.93), vec3(.22,.55,.72), uDepth);
+        col += tint * ca * .2 * (1. - uDepth * .72) * smoothstep(-.1, 1., vUv.y);
+        float ray = pow(max(0., sin(p.x * 1.25 + sin(t * .18) * 1.2 + p.y * .35) * .5 + .5), 7.) * smoothstep(.15, 1., vUv.y);
+        col += vec3(.5,.92,.9) * ray * .05 * (1. - uDepth);
+        col += tint * rip * .09;
+        col *= mix(.5, 1., smoothstep(1.15, .25, length(vUv - .5)));
+        col += (hash(vUv * 900. + fract(t)) - .5) * .022;
+        gl_FragColor = vec4(col, 1.);
+      }`
+  });
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), waterMat);
+  water.position.z = PLANE_Z;
+  scene.add(water);
+
+  /* --- glass droplet (3D illustration) --- */
+  const noiseGLSL = `
+    vec3 mod289(vec3 x){return x-floor(x*(1./289.))*289.;} vec4 mod289(vec4 x){return x-floor(x*(1./289.))*289.;}
+    vec4 permute(vec4 x){return mod289(((x*34.)+1.)*x);} vec4 taylorInvSqrt(vec4 r){return 1.79284291400159-.85373472095314*r;}
+    float snoise(vec3 v){ const vec2 C=vec2(1./6.,1./3.); const vec4 D=vec4(0.,.5,1.,2.);
+      vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx); vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.-g;
+      vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy); vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;
+      i=mod289(i); vec4 p=permute(permute(permute(i.z+vec4(0.,i1.z,i2.z,1.))+i.y+vec4(0.,i1.y,i2.y,1.))+i.x+vec4(0.,i1.x,i2.x,1.));
+      float n_=.142857142857; vec3 ns=n_*D.wyz-D.xzx; vec4 j=p-49.*floor(p*ns.z*ns.z); vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.*x_);
+      vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.-abs(x)-abs(y); vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);
+      vec4 s0=floor(b0)*2.+1.; vec4 s1=floor(b1)*2.+1.; vec4 sh=-step(h,vec4(0.)); vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;
+      vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);
+      vec4 norm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3))); p0*=norm.x; p1*=norm.y; p2*=norm.z; p3*=norm.w;
+      vec4 m=max(.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.); m=m*m;
+      return 42.*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3))); }
+    uniform float uT, uAmp, uFreq;
+    float dispF(vec3 p){ return snoise(p * uFreq + vec3(0., uT * .25, 0.)) * uAmp + snoise(p * uFreq * 2.3 - uT * .2) * uAmp * .3; }
+    vec3 dispP(vec3 p){ vec3 n = normalize(p); return p + n * dispF(n); }`;
+
+  const blobUniforms = { uT: { value: 0 }, uAmp: { value: 0.12 }, uFreq: { value: 0.85 } };
+  const glass = new THREE.MeshPhysicalMaterial({
+    color: 0xe6fffb, metalness: 0, roughness: 0.04, transmission: 1, thickness: 1.6, ior: 1.33,
+    iridescence: 0.55, iridescenceIOR: 1.25, clearcoat: 1, clearcoatRoughness: 0.05,
+    envMapIntensity: 1.2, dispersion: 0.35, attenuationColor: new THREE.Color(0x7ff0e0), attenuationDistance: 3.5
+  });
+  glass.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, blobUniforms);
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', '#include <common>\n' + noiseGLSL)
+      .replace('#include <beginnormal_vertex>', `
+        vec3 n0 = normalize(position);
+        vec3 tg = normalize(cross(n0, abs(n0.y) < .99 ? vec3(0.,1.,0.) : vec3(1.,0.,0.)));
+        vec3 bt = normalize(cross(n0, tg));
+        float e = .012;
+        vec3 dp0 = dispP(position), dp1 = dispP(position + tg * e), dp2 = dispP(position + bt * e);
+        vec3 objectNormal = normalize(cross(dp1 - dp0, dp2 - dp0));
+        if (dot(objectNormal, n0) < 0.) objectNormal = -objectNormal;`)
+      .replace('#include <begin_vertex>', 'vec3 transformed = dp0;');
+  };
+  const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1, mobile ? 28 : 48), glass);
+  scene.add(blob);
+
+  // orbiting droplets
+  const dropMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.02, transmission: 1, thickness: 0.6, ior: 1.33, iridescence: 0.6, clearcoat: 1, envMapIntensity: 1.4 });
+  const drops = [0.16, 0.1, 0.07].map((r, i) => {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 32), dropMat);
+    m.userData = { r: 1.65 + i * 0.35, sp: 0.35 - i * 0.08, ph: i * 2.1, tilt: 0.4 + i * 0.3 };
+    scene.add(m); return m;
+  });
+
+  /* --- bubbles / plankton --- */
+  const N = mobile ? 160 : 320, H = 12;
+  const bp = new Float32Array(N * 3), bs = new Float32Array(N), bz = new Float32Array(N), bph = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    bp[i * 3] = (Math.random() - .5) * 14; bp[i * 3 + 1] = (Math.random() - .5) * H; bp[i * 3 + 2] = -3.5 + Math.random() * 6;
+    bs[i] = .15 + Math.random() * .45; bz[i] = 4 + Math.random() * 14; bph[i] = Math.random() * 6.28;
+  }
+  const bgeo = new THREE.BufferGeometry();
+  bgeo.setAttribute('position', new THREE.BufferAttribute(bp, 3));
+  bgeo.setAttribute('aSpeed', new THREE.BufferAttribute(bs, 1));
+  bgeo.setAttribute('aSize', new THREE.BufferAttribute(bz, 1));
+  bgeo.setAttribute('aPhase', new THREE.BufferAttribute(bph, 1));
+  const bubMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+    uniforms: { uTime: { value: 0 }, uPix: { value: renderer.getPixelRatio() }, uBoost: { value: 0 }, uDepth: { value: 0 }, uH: { value: H } },
+    vertexShader: `
+      attribute float aSpeed, aSize, aPhase; uniform float uTime, uPix, uBoost, uH; varying float vTw;
+      void main(){ vec3 p = position; p.y = mod(p.y + uTime * aSpeed * (1. + uBoost * 6.) + uH * .5, uH) - uH * .5;
+        p.x += sin(uTime * .6 + aPhase) * .18; vec4 mv = modelViewMatrix * vec4(p, 1.);
+        gl_Position = projectionMatrix * mv; gl_PointSize = aSize * uPix * (6. / -mv.z); vTw = .5 + .5 * sin(uTime * 2. + aPhase * 3.); }`,
+    fragmentShader: `
+      uniform float uDepth; varying float vTw;
+      void main(){ float d = length(gl_PointCoord - .5); if (d > .5) discard;
+        float ring = smoothstep(.5, .4, d) * (.25 + .75 * smoothstep(.28, .46, d));
+        float glow = pow(1. - d * 2., 2.) * vTw;
+        float a = mix(ring * .45, glow * .9, uDepth);
+        vec3 c = mix(vec3(.85,1.,.98), vec3(.35,1.,.9), uDepth);
+        gl_FragColor = vec4(c * a, a); }`
+  });
+  scene.add(new THREE.Points(bgeo, bubMat));
+
+  /* --- per-section poses (fractions of half-viewport at z=0) --- */
+  const poses = {
+    hero:     { x: .45, y: .02, s: 1.0, amp: .12 },
+    about:    { x: -.58, y: .28, s: .55, amp: .16 },
+    work:     { x: .64, y: -.28, s: .6, amp: .18 },
+    projects: { x: .0, y: .72, s: .36, amp: .2 },
+    contact:  { x: .5, y: .05, s: .9, amp: .1 },
+  };
+  const mPoses = {
+    hero: { x: .3, y: -.62, s: .45, amp: .12 }, about: { x: .5, y: .72, s: .32, amp: .16 }, work: { x: -.45, y: -.7, s: .32, amp: .18 },
+    projects: { x: 0, y: .8, s: .26, amp: .2 }, contact: { x: .2, y: -.55, s: .5, amp: .1 },
+  };
+  const cur3 = { ...(innerWidth < 900 ? mPoses : poses).hero };
+
+  function resize(){
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    halfH = PLANE_DIST * Math.tan(FOV); halfW = halfH * camera.aspect;
+    halfH0 = 6 * Math.tan(FOV); halfW0 = halfH0 * camera.aspect;
+    water.scale.set(halfW * 2 * 1.15, halfH * 2 * 1.15, 1);
+    waterMat.uniforms.uSize.value.set(halfW * 2 * 1.15, halfH * 2 * 1.15);
+  }
+  resize(); addEventListener('resize', resize);
+
+  /* --- pointer ripples --- */
+  const mouse = new THREE.Vector2();
+  let ri = 0, lastRip = 0;
+  const addRipple = (cx, cy, strength) => {
+    const nx = cx / innerWidth * 2 - 1, ny = -(cy / innerHeight * 2 - 1);
+    ripples[ri].set(nx * halfW, ny * halfH, clock.getElapsedTime(), strength);
+    ri = (ri + 1) % ripples.length;
+  };
+  addEventListener('pointermove', e => {
+    mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight * 2 - 1));
+    const t = performance.now();
+    if (t - lastRip > 140) { lastRip = t; addRipple(e.clientX, e.clientY, .55); }
+  }, { passive: true });
+  addEventListener('pointerdown', e => addRipple(e.clientX, e.clientY, 1.4));
+
+  /* --- loop --- */
+  const clock = new THREE.Clock();
+  let visible = true;
+  document.addEventListener('visibilitychange', () => { visible = !document.hidden; if (visible) render(); });
+  const lerp = THREE.MathUtils.lerp;
+  let depthS = 0, velS = 0;
+  // adaptive quality: drop resolution if the first frames are slow
+  let fCount = 0, fStart = 0, dprLevel = renderer.getPixelRatio();
+  const tune = () => {
+    if (fCount === 10) fStart = performance.now();
+    if (fCount === 40) {
+      const ms = (performance.now() - fStart) / 30;
+      if (ms > 24 && dprLevel > 0.75) { dprLevel = Math.max(0.75, dprLevel * 0.65); renderer.setPixelRatio(dprLevel); resize(); fCount = 0; }
+    }
+    fCount++;
+  };
+
+  function render(){
+    if (!visible) return;
+    const t = clock.getElapsedTime() * (reduced ? .3 : 1);
+    depthS = lerp(depthS, state.depth, .06);
+    velS = lerp(velS, state.vel, .08);
+
+    const P = (innerWidth < 900 ? mPoses : poses)[state.zone] || poses.hero;
+    for (const k in cur3) cur3[k] = lerp(cur3[k], P[k], .035);
+
+    blob.position.set(cur3.x * halfW0, cur3.y * halfH0 + Math.sin(t * .6) * .06, 0);
+    blob.scale.setScalar(cur3.s);
+    blob.rotation.y = t * .12 + mouse.x * .3;
+    blob.rotation.x = Math.sin(t * .2) * .2 - mouse.y * .2;
+    blobUniforms.uT.value = t;
+    blobUniforms.uAmp.value = cur3.amp + velS * .08;
+
+    drops.forEach(d => {
+      const u = d.userData, a = t * u.sp + u.ph;
+      d.position.set(
+        blob.position.x + Math.cos(a) * u.r * cur3.s,
+        blob.position.y + Math.sin(a) * u.r * cur3.s * u.tilt,
+        Math.sin(a) * u.r * cur3.s * .8
+      );
+      d.scale.setScalar(.6 + cur3.s * .5);
+    });
+
+    waterMat.uniforms.uTime.value = t;
+    waterMat.uniforms.uDepth.value = depthS;
+    bubMat.uniforms.uTime.value = t;
+    bubMat.uniforms.uBoost.value = velS;
+    bubMat.uniforms.uDepth.value = depthS;
+
+    camera.position.x = lerp(camera.position.x, mouse.x * .25, .04);
+    camera.position.y = lerp(camera.position.y, mouse.y * .15, .04);
+    camera.lookAt(0, 0, 0);
+
+    // liquid headline wobble
+    if (!reduced) {
+      liquidBoost = lerp(liquidBoost, 0, .03);
+      turb.setAttribute('baseFrequency', `${(0.006 + Math.sin(t * .4) * .002).toFixed(4)} ${(0.012 + Math.cos(t * .3) * .003).toFixed(4)}`);
+      disp.setAttribute('scale', (6 + liquidBoost * 26 + velS * 30).toFixed(1));
+    }
+
+    renderer.render(scene, camera);
+    tune();
+    requestAnimationFrame(render);
+  }
+  render();
+}
+
+/* ================= READY ================= */
+Promise.all([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(() => {
+  ready = true; clearInterval(creep); pctTarget = 100; ScrollTrigger.refresh();
+  setTimeout(finishLoader, 1400); // don't let a slow GPU hold the door shut
+});
+</script>
+</body>
+</html>

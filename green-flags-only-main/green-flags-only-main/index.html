@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anushree S — Cute Like a Panda</title>
+<meta name="description" content="Anushree S — Software Developer at IBM. Agentic AI, IBM Mainframe, Embedded Systems. Cute like a panda, ships like a pro.">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="preload" as="image" href="assets/img/hero.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f2ea;
+  --ink:#0e0e0e;
+  --blush:#ff8fb1;
+  --bamboo:#7bbf3a;
+  --bg:var(--paper);
+  --fg:var(--ink);
+  --soft:rgba(14,14,14,.6);
+  --line:rgba(14,14,14,.14);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"Space Mono",ui-monospace,monospace;
+  --gut:clamp(16px,4vw,56px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+html{background:var(--paper)}
+body{background:var(--bg);color:var(--fg);font-family:var(--display);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.locked{overflow:hidden}
+body.dark{--soft:rgba(246,242,234,.62);--line:rgba(246,242,234,.16)}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--blush);color:var(--ink)}
+:focus-visible{outline:2px solid var(--blush);outline-offset:4px;border-radius:6px}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400}
+.mark{background:var(--blush);color:var(--ink);padding:0 .14em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ---------- loader ---------- */
+#loader{position:fixed;inset:0;z-index:100;pointer-events:none}
+#loader .half{position:absolute;left:0;right:0;height:50.5%;background:var(--ink)}
+#loader .half.t{top:0}
+#loader .half.b{bottom:0}
+#loader .center{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:auto}
+#loader .count{font-family:var(--display);font-weight:800;font-size:clamp(64px,10vw,140px);line-height:1;letter-spacing:-.04em;color:var(--paper)}
+#loader .lt{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--paper);margin-top:6px}
+#loader .panda{width:120px;margin:0 auto 18px}
+#loader .enter{display:flex;gap:10px;justify-content:center;margin-top:30px;opacity:0;pointer-events:none}
+#loader .enter.show{pointer-events:auto}
+.ebtn{font:600 14px/1 var(--display);padding:15px 22px;border-radius:999px;border:1px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.ebtn.on,.ebtn:hover{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.sound{display:inline-flex;align-items:center;gap:8px;background:none;border:1px solid currentColor;border-radius:999px;padding:8px 14px;color:inherit;cursor:pointer;margin-right:10px}
+.bars{display:flex;gap:2px;align-items:flex-end;height:11px}
+.bars i{width:2px;height:3px;background:currentColor;border-radius:1px}
+.sound[aria-pressed="true"] .bars i{animation:eq 1s ease-in-out infinite}
+.sound[aria-pressed="true"] .bars i:nth-child(2){animation-delay:-.3s}
+.sound[aria-pressed="true"] .bars i:nth-child(3){animation-delay:-.6s}
+.sound[aria-pressed="true"] .bars i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{0%,100%{height:3px}50%{height:11px}}
+
+/* ---------- panda mascot ---------- */
+.panda svg{width:100%;height:auto;overflow:visible}
+.panda .lid{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96%,98%{transform:scaleY(1)}}
+.panda.wink .lid.r{animation:none;transform:scaleY(1);transition:transform .15s}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px var(--gut);mix-blend-mode:difference;color:var(--paper)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.02em}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--paper)}
+.links{display:flex;gap:26px}
+.links a{position:relative;overflow:hidden;display:inline-block;height:1.5em}
+.links a span{display:block;transition:transform .5s var(--ease)}
+.links a span:last-child{position:absolute;top:100%;left:0}
+.links a:hover span{transform:translateY(-100%)}
+.cta-nav{border:1px solid currentColor;border-radius:999px;padding:8px 16px}
+
+/* ---------- cursor ---------- */
+.cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--blush);display:none;align-items:center;justify-content:center;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease)}
+.cursor span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink);opacity:0;transition:opacity .2s;text-transform:uppercase}
+.cursor.big{width:84px;height:84px;margin:-42px 0 0 -42px}
+.cursor.big span{opacity:1}
+@media (pointer:fine){.cursor{display:flex}}
+
+/* ---------- hero (pinned zoom) ---------- */
+#hero{height:100svh;position:relative;overflow:hidden}
+.hero-stage{position:absolute;inset:0;display:grid;place-items:center}
+.hero-img{position:absolute;inset:0;clip-path:inset(22% 34% 22% 34% round 999px);will-change:clip-path}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;will-change:transform}
+.hero-img .shade{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,rgba(10,10,10,.82),rgba(10,10,10,.35) 55%,rgba(10,10,10,0) 80%),linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.5))}
+.hero-title{position:relative;z-index:2;width:100%;display:flex;justify-content:space-between;align-items:center;padding:0 var(--gut);pointer-events:none}
+.hero-title h1{display:contents}
+.hero-title .l,.hero-title .r{font-weight:800;font-size:clamp(56px,11vw,190px);line-height:.85;letter-spacing:-.055em;display:block;will-change:transform}
+.hero-title .r{text-align:right}
+.hero-title .r em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
+.hero-meta{position:absolute;left:var(--gut);right:var(--gut);bottom:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;z-index:3}
+.hero-meta p{max-width:360px;font-size:16px;color:var(--soft)}
+.hero-over{position:absolute;left:var(--gut);bottom:12vh;z-index:3;color:var(--paper);opacity:0;max-width:880px}
+.hero-over h2{font-weight:800;font-size:clamp(48px,8vw,128px);line-height:.88;letter-spacing:-.05em}
+.hero-over h2 em{font-family:var(--serif);font-weight:400;color:var(--blush)}
+.hero-over p{margin-top:18px;font-size:clamp(17px,1.6vw,22px);max-width:560px;opacity:.9}
+.badge{position:absolute;right:calc(var(--gut) + 4vw);top:18vh;z-index:3;width:128px;height:128px;border-radius:50%;background:var(--blush);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--mono);font-size:11px;line-height:1.3;text-transform:uppercase;animation:spinb 14s linear infinite}
+.badge b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;text-transform:none;display:block;line-height:1}
+@keyframes spinb{to{transform:rotate(360deg)}}
+
+/* ---------- generic section ---------- */
+section{position:relative;padding:0 var(--gut)}
+.wrap{max-width:1360px;margin:0 auto}
+.kicker{display:inline-flex;align-items:center;gap:10px;margin-bottom:34px;color:var(--soft)}
+.kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blush)}
+.h2{font-weight:800;font-size:clamp(44px,7.4vw,124px);line-height:.9;letter-spacing:-.05em}
+.h2 em{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.line-wrap{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.1em}
+.line-wrap > span{display:block}
+
+/* ---------- about ---------- */
+#about{padding-top:20vh;padding-bottom:18vh}
+.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,6vw,100px);align-items:start;margin-top:60px}
+.statement{font-size:clamp(26px,2.9vw,44px);line-height:1.18;letter-spacing:-.025em;font-weight:500}
+.statement .w{display:inline-block;opacity:.12}
+.statement em{font-family:var(--serif);font-style:italic;font-weight:400}
+.portrait{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;clip-path:inset(100% 0 0 0 round 28px)}
+.portrait img{width:100%;height:120%;object-fit:cover;object-position:22% 50%}
+.portrait .tag{position:absolute;left:16px;bottom:16px;background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 14px}
+.mascot-row{display:flex;align-items:center;gap:22px;margin-top:56px}
+.mascot-row .panda{width:96px;flex:0 0 auto}
+.mascot-row p{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.15;max-width:360px}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:110px}
+.skill{border-radius:26px;padding:28px;min-height:300px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .6s var(--ease)}
+.skill:hover{transform:translateY(-8px) rotate(-1deg)}
+.skill:nth-child(1){background:var(--ink);color:var(--paper)}
+.skill:nth-child(2){background:var(--blush);color:var(--ink)}
+.skill:nth-child(3){background:var(--bamboo);color:var(--ink)}
+.skill h3{font-weight:800;font-size:clamp(28px,2.6vw,40px);line-height:.95;letter-spacing:-.04em;margin-top:auto}
+.skill p{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;margin-top:12px;opacity:.9}
+.skill .ix{font-family:var(--mono);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:26px;padding:24px 26px}
+.stat b{display:block;font-weight:800;font-size:clamp(52px,6vw,96px);line-height:1;letter-spacing:-.05em}
+.stat span{color:var(--soft)}
+
+/* bamboo */
+.bamboo{position:absolute;top:8vh;right:max(8px,calc(var(--gut) - 30px));width:70px;height:80vh;pointer-events:none;opacity:.9}
+.bamboo path{fill:none;stroke:var(--bamboo);stroke-linecap:round}
+.bamboo .leaf{fill:var(--bamboo);stroke:none;transform-box:fill-box;transform-origin:0% 50%}
+
+/* ---------- marquee ---------- */
+.marq{padding:7vh 0;overflow:hidden;border-block:1px solid var(--line)}
+.marq .track{display:flex;width:max-content;animation:marq 40s linear infinite}
+.marq .track span{font-family:var(--serif);font-style:italic;font-size:clamp(40px,6.5vw,96px);line-height:1.1;white-space:nowrap;padding-right:.8em}
+.marq .track span i{font-style:normal;color:var(--blush)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- rizz (pinned lines) ---------- */
+#rizz{height:100svh;padding:0;overflow:hidden;color:var(--paper)}
+#rizz .bg{position:absolute;inset:0}
+#rizz .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.15)}
+#rizz .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,14,.78),rgba(14,14,14,.45)),radial-gradient(120% 90% at 30% 60%,rgba(14,14,14,0),rgba(14,14,14,.6))}
+.rizz-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut);max-width:1360px;margin:0 auto}
+.rizz-in .kicker{color:rgba(246,242,234,.7)}
+.lines{position:relative;height:clamp(220px,34vh,360px)}
+.lines p{position:absolute;inset:0;font-family:var(--serif);font-style:italic;font-size:clamp(40px,6.6vw,108px);line-height:.98;letter-spacing:-.02em;max-width:1100px}
+.lines p b{font-family:var(--display);font-style:normal;font-weight:800;letter-spacing:-.05em;color:var(--blush)}
+.rizz-foot{display:flex;justify-content:space-between;align-items:center;margin-top:40px;gap:20px}
+.rizz-bar{flex:1;height:2px;background:rgba(246,242,234,.2);position:relative;max-width:420px}
+.rizz-bar i{position:absolute;inset:0;background:var(--blush);transform-origin:left;transform:scaleX(0)}
+
+/* ---------- experience (stacked) ---------- */
+#work{padding-top:18vh;padding-bottom:12vh}
+.stack{margin-top:70px;display:flex;flex-direction:column;gap:24px}
+.xcard{position:sticky;top:14vh;border-radius:32px;padding:clamp(24px,3.4vw,48px);min-height:62vh;display:grid;grid-template-columns:1fr auto;gap:30px;overflow:hidden;transform-origin:50% 0;will-change:transform}
+.xcard:nth-child(1){background:var(--ink);color:var(--paper)}
+.xcard:nth-child(2){background:var(--blush);color:var(--ink);top:calc(14vh + 18px)}
+.xcard:nth-child(3){background:var(--bamboo);color:var(--ink);top:calc(14vh + 36px)}
+.xcard:nth-child(4){background:var(--paper);color:var(--ink);border:1px solid rgba(14,14,14,.15);top:calc(14vh + 54px)}
+.xcard .when{opacity:.7}
+.xcard h3{font-weight:800;font-size:clamp(48px,7.2vw,124px);line-height:.88;letter-spacing:-.055em;margin-top:18px}
+.xcard .role{font-size:18px;margin-top:20px;display:flex;flex-direction:column;gap:2px}
+.xcard .role b{font-weight:700}
+.xcard .quip{font-family:var(--serif);font-style:italic;font-size:clamp(24px,2.4vw,36px);line-height:1.12;margin-top:auto;max-width:560px;padding-top:40px}
+.xcard .left{display:flex;flex-direction:column}
+.xcard .pic{width:min(34vw,440px);border-radius:22px;overflow:hidden;align-self:stretch}
+.xcard .pic img{width:100%;height:100%;object-fit:cover}
+.xcard .where{writing-mode:vertical-rl;opacity:.7;align-self:end}
+.edu{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;border-top:1px solid var(--line);padding-top:30px}
+.edu h4{font-weight:800;font-size:clamp(28px,3.4vw,52px);line-height:.95;letter-spacing:-.04em}
+.edu p{color:var(--soft)}
+.edu .serif{font-style:italic;font-size:26px;color:var(--fg)}
+
+/* ---------- projects ---------- */
+#projects{padding:0;overflow:hidden}
+.proj-head{padding:18vh var(--gut) 0;max-width:1360px;margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.hs{height:100svh;display:flex;align-items:center}
+.htrack{display:flex;gap:20px;padding:0 var(--gut);will-change:transform}
+.pcard{flex:0 0 auto;width:min(440px,84vw);height:min(560px,70svh);border-radius:30px;padding:28px;display:flex;flex-direction:column;position:relative;overflow:hidden;border:1px solid var(--line);transition:transform .6s var(--ease)}
+.pcard:hover{transform:rotate(-1.2deg) translateY(-6px)}
+.pcard.feat{width:min(760px,90vw);color:var(--paper);border:0}
+.pcard.feat .ph{position:absolute;inset:0}
+.pcard.feat .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.pcard.feat:hover .ph img{transform:scale(1.06)}
+.pcard.feat .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,14,14,.15),rgba(14,14,14,.85))}
+.pcard > *{position:relative}
+.pcard .top{display:flex;justify-content:space-between;opacity:.75}
+.pcard h3{font-weight:800;font-size:clamp(38px,3.8vw,60px);line-height:.92;letter-spacing:-.05em;margin-top:auto}
+.pcard .q{font-family:var(--serif);font-style:italic;font-size:24px;line-height:1.15;margin-top:14px}
+.pcard .d{font-size:15px;opacity:.72;margin-top:10px;max-width:48ch}
+.pcard .go{margin-top:22px;align-self:flex-start;display:inline-flex;gap:8px;align-items:center;border-radius:999px;padding:11px 18px;border:1px solid currentColor;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;transition:background .3s,color .3s}
+.pcard:hover .go{background:var(--blush);border-color:var(--blush);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips span{font-family:var(--mono);font-size:10.5px;padding:5px 10px;border-radius:999px;background:rgba(246,242,234,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.pcard.c1{background:var(--blush);color:var(--ink);border:0}
+.pcard.c2{background:var(--bamboo);color:var(--ink);border:0}
+.pcard.c3{background:var(--paper);color:var(--ink);border:0}
+.pcard.c4{background:#1c1c1c;color:var(--paper)}
+.pcard .big-ix{position:absolute;right:20px;top:40px;font-weight:800;font-size:160px;line-height:1;letter-spacing:-.06em;opacity:.08}
+
+/* ---------- contact ---------- */
+#contact{padding-top:20vh;padding-bottom:30px;min-height:100svh;display:flex;flex-direction:column}
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+.contact-big{font-weight:800;font-size:clamp(64px,12.5vw,220px);line-height:.84;letter-spacing:-.06em}
+.contact-big em{font-family:var(--serif);font-weight:400;letter-spacing:-.02em;color:var(--blush)}
+.slide{margin-top:50px;display:inline-flex;align-items:center;gap:16px;background:var(--blush);color:var(--ink);border-radius:999px;padding:22px 30px;font-weight:700;font-size:clamp(16px,1.6vw,22px);will-change:transform}
+.slide .arr{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.slide:hover .arr{transform:rotate(-45deg)}
+.mail{display:block;margin-top:22px;color:var(--soft);font-family:var(--mono);font-size:14px;word-break:break-all}
+.socials{display:flex;gap:12px;margin-top:26px}
+.socials a{border:1px solid var(--line);border-radius:999px;padding:11px 18px;font-family:var(--mono);font-size:12px;text-transform:uppercase;transition:background .3s,color .3s}
+.socials a:hover{background:var(--paper);color:var(--ink)}
+.lean{border-radius:30px;overflow:hidden;aspect-ratio:4/5;position:relative;clip-path:inset(100% 0 0 0 round 30px)}
+.lean img{width:100%;height:120%;object-fit:cover;object-position:35% 50%}
+.lean .pandawrap{position:absolute;right:16px;top:16px;width:70px}
+footer{margin-top:auto;padding-top:90px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--soft);border-top:1px solid var(--line);padding-top:22px}
+.foot button{background:none;border:0;color:var(--fg);font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer}
+.credits{margin-top:18px;font-size:11.5px;line-height:1.6;color:var(--soft)}
+.credits a{text-decoration:underline;text-underline-offset:2px}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .links{display:none}
+  .badge{width:92px;height:92px;top:calc(12% - 30px);right:calc(6% - 10px)}
+  .hero-img img{object-position:40% 30%}
+  .badge b{font-size:22px}
+  .about-grid,.contact-grid,.edu{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .bamboo{display:none}
+  .xcard{grid-template-columns:1fr;min-height:auto;position:relative;top:auto!important}
+  .xcard .pic{width:100%;aspect-ratio:4/3}
+  .xcard .where{writing-mode:horizontal-tb}
+  .hs{height:auto;padding:50px 0 12vh}
+  .htrack{flex-direction:column}
+  .pcard,.pcard.feat{width:100%;height:auto;min-height:380px}
+  .hero-stage{place-items:end start;padding-bottom:15vh}
+  .hero-title{flex-direction:column;align-items:flex-start;gap:8px}
+  .hero-title .l,.hero-title .r{font-size:19vw}
+  .hero-title .r{align-self:flex-end}
+  .hero-meta p{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  .statement .w{opacity:1}
+  .portrait,.lean{clip-path:none}
+}
+</style>
+</head>
+<body class="locked">
+
+<!-- reusable panda face -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="pandaFace">
+      <circle cx="22" cy="20" r="15" fill="#0e0e0e"/>
+      <circle cx="98" cy="20" r="15" fill="#0e0e0e"/>
+      <ellipse cx="60" cy="62" rx="50" ry="45" fill="#fff" stroke="#0e0e0e" stroke-width="3"/>
+      <ellipse cx="40" cy="58" rx="13" ry="17" fill="#0e0e0e" transform="rotate(28 40 58)"/>
+      <ellipse cx="80" cy="58" rx="13" ry="17" fill="#0e0e0e" transform="rotate(-28 80 58)"/>
+      <ellipse cx="30" cy="80" rx="8" ry="5" fill="#ff8fb1" opacity=".85"/>
+      <ellipse cx="90" cy="80" rx="8" ry="5" fill="#ff8fb1" opacity=".85"/>
+      <ellipse cx="60" cy="76" rx="7" ry="5" fill="#0e0e0e"/>
+      <path d="M53 86 Q60 92 67 86" fill="none" stroke="#0e0e0e" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+</svg>
+
+<div id="loader" aria-hidden="true">
+  <div class="half t"></div><div class="half b"></div>
+  <div class="center"><div>
+    <div class="panda" data-eyes></div>
+    <div class="count" id="count">0</div>
+    <div class="lt">loading the rizz…</div>
+    <div class="enter" id="enter">
+      <button class="ebtn on" id="withSound">Enter with sound ♪</button>
+      <button class="ebtn" id="noSound">In silence</button>
+    </div>
+  </div></div>
+</div>
+
+<div class="cursor" aria-hidden="true"><span>boop</span></div>
+
+<nav aria-label="Primary">
+  <a href="#hero" class="brand" data-to="#hero"><span class="dot"></span>anushree</a>
+  <div class="links mono">
+    <a href="#about" data-to="#about"><span>About</span><span>About</span></a>
+    <a href="#work" data-to="#work"><span>Work</span><span>Work</span></a>
+    <a href="#projects" data-to="#projects"><span>Projects</span><span>Projects</span></a>
+  </div>
+  <div>
+    <button class="sound mono" id="soundBtn" aria-pressed="false" aria-label="Toggle music: fish in the pool" title="Now playing — fish in the pool"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="soundTxt">Off</span></button>
+    <a href="#contact" class="cta-nav mono" data-to="#contact">Slide in →</a>
+  </div>
+</nav>
+<audio id="music" src="assets/fish-in-the-pool.mp3" loop preload="auto"></audio>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" data-bg="paper">
+    <div class="hero-stage">
+      <div class="hero-img" data-cursor="boop"><img src="assets/img/hero.webp" alt="A giant panda smiling while sitting among bamboo" width="2000" height="1333" fetchpriority="high"><div class="shade"></div></div>
+      <div class="hero-title">
+        <h1 aria-label="Cute like a panda.">
+          <span class="l" aria-hidden="true">Cute like</span>
+          <span class="r" aria-hidden="true">a <em>panda.</em></span>
+        </h1>
+      </div>
+      <div class="badge" aria-hidden="true"><div><b>hi, I'm</b>Anushree</div></div>
+      <div class="hero-over">
+        <h2>Ships like<br>a <em>pro.</em></h2>
+        <p>Software Developer at IBM. I build AI agents that actually remember you — unlike your last situationship.</p>
+      </div>
+      <div class="hero-meta mono">
+        <p style="text-transform:none;font-family:var(--display);letter-spacing:0">Anushree S — Software Developer @ IBM, Bengaluru. Agentic AI, mainframes, embedded systems.</p>
+        <span>Scroll, if you're curious ↓</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-bg="paper">
+    <svg class="bamboo" viewBox="0 0 70 800" preserveAspectRatio="none" aria-hidden="true">
+      <path class="stalk" d="M35 800 L35 0" stroke-width="9"/>
+      <path class="node" d="M27 640 L43 640 M27 470 L43 470 M27 300 L43 300 M27 140 L43 140" stroke-width="4" stroke="#0e0e0e" opacity=".25"/>
+      <path class="leaf" d="M35 560 q30 -6 34 -30 q-26 4 -34 30z"/>
+      <path class="leaf" d="M35 390 q-30 -6 -34 -30 q26 4 34 30z" style="transform-origin:100% 50%"/>
+      <path class="leaf" d="M35 220 q30 -6 34 -30 q-26 4 -34 30z"/>
+      <path class="leaf" d="M35 80 q-28 -8 -32 -32 q26 6 32 32z" style="transform-origin:100% 50%"/>
+    </svg>
+    <div class="wrap">
+      <div class="kicker mono">01 · The introduction</div>
+      <h2 class="h2"><span class="line-wrap"><span>Black, white</span></span><span class="line-wrap"><span>&amp; full of <em>range.</em></span></span></h2>
+      <div class="about-grid">
+        <div>
+          <p class="statement split">Engineer by degree, <em>charmer</em> by default. I started with <em>circuits</em> and embedded systems, learned how the world's enterprises run on <em>mainframes</em> at IBM, and now I build AI agents that plan, remember and ask before they act. Basically, the green flags you've been looking for.</p>
+          <div class="mascot-row">
+            <div class="panda" data-eyes data-wink></div>
+            <p>Go on, move your cursor. I'm watching — respectfully.</p>
+          </div>
+        </div>
+        <figure class="portrait" data-cursor="hey">
+          <img src="assets/img/portrait.webp" alt="Close-up portrait of a giant panda looking to the side" width="2000" height="1333" loading="lazy">
+          <figcaption class="tag mono">Main character energy</figcaption>
+        </figure>
+      </div>
+
+      <div class="skills">
+        <article class="skill rv"><span class="ix">/01 — what I build</span><h3>Agentic AI Development</h3><p>I like my systems the way I like my plans — autonomous, with memory.</p></article>
+        <article class="skill rv"><span class="ix">/02 — where I work</span><h3>IBM Mainframe</h3><p>Old-money energy. Runs the world, never panics.</p></article>
+        <article class="skill rv"><span class="ix">/03 — where I began</span><h3>Embedded Systems</h3><p>I know how to handle hardware. And pressure.</p></article>
+      </div>
+      <div class="stats">
+        <div class="stat rv"><b data-count="11">0</b><span class="mono">Months at IBM</span></div>
+        <div class="stat rv"><b data-count="4">0</b><span class="mono">Internships</span></div>
+        <div class="stat rv"><b data-count="12">0</b><span class="mono">Agent versions</span></div>
+        <div class="stat rv"><b data-count="6">0</b><span class="mono">Public repos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="skew"><div class="track">
+    <span>I'm not a snack, I'm <i>full-stack</i> ✦ low latency, high standards ✦ I'd never leave you on read — only <i>read-only</i> ✦</span>
+    <span>I'm not a snack, I'm <i>full-stack</i> ✦ low latency, high standards ✦ I'd never leave you on read — only <i>read-only</i> ✦</span>
+  </div></div></div>
+
+  <!-- RIZZ -->
+  <section id="rizz" data-bg="ink" aria-label="A few lines">
+    <div class="bg"><img src="assets/img/chill.webp" alt="" width="2000" height="1333" loading="lazy"></div>
+    <div class="rizz-in">
+      <div class="kicker mono">02 · Pick-up lines, but make it engineering</div>
+      <div class="lines">
+        <p>Are you a bug? Because I <b>can't stop</b> thinking about fixing you.</p>
+        <p>My agents plan, remember and <b>commit.</b> Can yours?</p>
+        <p>I don't chase deadlines. They come to me <b>already met.</b></p>
+        <p>Twelve versions of one project. That's called <b>loyalty.</b></p>
+        <p>Talk is cheap. My code <b>compiles.</b></p>
+      </div>
+      <div class="rizz-foot mono"><span id="rizzN">01 / 05</span><div class="rizz-bar"><i></i></div><span>keep scrolling, cutie</span></div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" data-bg="paper">
+    <div class="wrap">
+      <div class="kicker mono">03 · Experience</div>
+      <h2 class="h2"><span class="line-wrap"><span>My track record.</span></span><span class="line-wrap"><span><em>It's committed.</em></span></span></h2>
+      <div class="stack">
+        <article class="xcard">
+          <div class="left">
+            <span class="mono when">Jan 2026 — Present · Bengaluru</span>
+            <h3>IBM</h3>
+            <div class="role"><span><b>Software Developer</b> · Jul 2026 — Present</span><span>Software Developer Intern · Jan 2026 — Jul 2026</span></div>
+            <p class="quip">Came in as an intern. Got the full-time ring.</p>
+          </div>
+          <div class="pic" data-cursor="climbing"><img src="assets/img/climb.webp" alt="A giant panda climbing a tree" width="2000" height="2000" loading="lazy"></div>
+        </article>
+        <article class="xcard">
+          <div class="left">
+            <span class="mono when">Jul 2024 · 1 month</span>
+            <h3>PUMO Technovation</h3>
+            <div class="role"><span><b>Intern</b> · PUMO Technovation India Pvt. Ltd.</span></div>
+            <p class="quip">One month. One very lasting first impression.</p>
+          </div>
+          <span class="mono where">Hosur, Tamil Nadu</span>
+        </article>
+        <article class="xcard">
+          <div class="left">
+            <span class="mono when">May 2024 · 1 month</span>
+            <h3>Titan Company</h3>
+            <div class="role"><span><b>Intern</b> · Titan Company Limited</span></div>
+            <p class="quip">Interned at a brand that knows timing. So do I.</p>
+          </div>
+          <span class="mono where">Hosur, Tamil Nadu</span>
+        </article>
+        <article class="xcard">
+          <div class="left">
+            <span class="mono when">Mar — Apr 2024 · 2 months</span>
+            <h3>Qmax Test Equipments</h3>
+            <div class="role"><span><b>Intern</b> · Qmax Test Equipments Pvt. Ltd.</span></div>
+            <p class="quip">Where I learned to test everything. Boundaries included.</p>
+          </div>
+          <span class="mono where">Chennai, Tamil Nadu</span>
+        </article>
+      </div>
+      <div class="edu rv">
+        <div><span class="kicker mono" style="margin-bottom:14px">Education</span><h4>St. Joseph's College<br>of Engineering</h4></div>
+        <div><p class="serif">Smart is the new pretty. I've got both.</p><p>Bachelor of Engineering — Electronics &amp; Communication · 2022 — 2026</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" data-bg="ink">
+    <div class="proj-head">
+      <div>
+        <div class="kicker mono">04 · Selected projects</div>
+        <h2 class="h2"><span class="line-wrap"><span>Things I made</span></span><span class="line-wrap"><span>you'll <em>fall for.</em></span></span></h2>
+      </div>
+      <a class="mono" href="https://github.com/anushree-011" target="_blank" rel="noopener" style="color:var(--soft)">github.com/anushree-011 ↗</a>
+    </div>
+    <div class="hs">
+      <div class="htrack">
+        <article class="pcard feat" data-cursor="open">
+          <div class="ph"><img src="assets/img/golden.webp" alt="" width="2000" height="1333" loading="lazy"></div>
+          <div class="top mono"><span>P/01 · Featured</span><span>Python · Ollama</span></div>
+          <h3>Agent-Builder</h3>
+          <p class="q">Twelve versions. One glow-up arc.</p>
+          <p class="d">An AI agent that evolves from chatbot to autonomous system on a local LLM — each version adds one new skill.</p>
+          <div class="chips"><span>local agent</span><span>file reading</span><span>file creation</span><span>planning</span><span>tool system</span><span>memory</span><span>human approval</span><span>reflection</span><span>RAG</span><span>routing</span><span>multi-agent</span><span>agent builder</span></div>
+          <a class="go" href="https://github.com/anushree-011/Agentic-AI" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="pcard c1" data-cursor="open">
+          <span class="big-ix">02</span>
+          <div class="top mono"><span>P/02</span><span>JavaScript</span></div>
+          <h3>Chatting Web App</h3>
+          <p class="q">I literally built a place to talk to me.</p>
+          <p class="d">A chat web application built with JavaScript.</p>
+          <a class="go" href="https://github.com/anushree-011/Chatting_webapp" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="pcard c2" data-cursor="open">
+          <span class="big-ix">03</span>
+          <div class="top mono"><span>P/03</span><span>Java</span></div>
+          <h3>Java Full-Stack</h3>
+          <p class="q">I'll get you where you're going. Securely.</p>
+          <p class="d">Full-stack Java projects — a bus reservation system and a login &amp; registration flow.</p>
+          <a class="go" href="https://github.com/anushree-011/Java-project" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="pcard c3" data-cursor="open">
+          <span class="big-ix">04</span>
+          <div class="top mono"><span>P/04</span><span>React</span></div>
+          <h3>React Calculator</h3>
+          <p class="q">Yes, I did the math. We'd work.</p>
+          <p class="d">A calculator built with React components and state.</p>
+          <a class="go" href="https://github.com/anushree-011/React-JS" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="pcard c4" data-cursor="open">
+          <span class="big-ix">05</span>
+          <div class="top mono"><span>P/05</span><span>Python</span></div>
+          <h3>Python Playground</h3>
+          <p class="q">I love games. Just not playing them with people.</p>
+          <p class="d">Blackjack, hangman, a Caesar cipher, a silent auction, a password generator and more — fifteen-plus programs.</p>
+          <a class="go" href="https://github.com/anushree-011/python-project-basic-level-" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+        <article class="pcard c1" data-cursor="open">
+          <span class="big-ix">06</span>
+          <div class="top mono"><span>P/06</span><span>Python</span></div>
+          <h3>Coffee Machine</h3>
+          <p class="q">Takes your order. Never runs out of energy.</p>
+          <p class="d">An intermediate coffee machine simulator — orders, resources and payments.</p>
+          <a class="go" href="https://github.com/anushree-011/Python-project-intermediate-level-" target="_blank" rel="noopener">View repo ↗</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-bg="ink">
+    <div class="wrap" style="width:100%">
+      <div class="kicker mono">05 · Contact</div>
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-big"><span class="line-wrap"><span>So… are we</span></span><span class="line-wrap"><span><em>doing this?</em></span></span></h2>
+          <a class="slide" id="slide" href="mailto:anushreesrinivasa11@gmail.com">Slide into my inbox <span class="arr" aria-hidden="true">→</span></a>
+          <a class="mail" href="mailto:anushreesrinivasa11@gmail.com">anushreesrinivasa11@gmail.com — I reply faster than your favourite API.</a>
+          <div class="socials">
+            <a href="https://www.linkedin.com/in/anushrees-2a120325a" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/anushree-011" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+        <figure class="lean" data-cursor="say hi">
+          <img src="assets/img/lean.webp" alt="A giant panda leaning on a rock, looking at the camera" width="2000" height="1333" loading="lazy">
+          <div class="pandawrap panda" data-eyes></div>
+        </figure>
+      </div>
+    </div>
+    <footer class="wrap" style="width:100%">
+      <div class="foot mono"><span>© 2026 Anushree S</span><span>Made with bamboo &amp; boundaries</span><button id="toTop">Back to the top ↑</button></div>
+      <p class="credits">Photos via Wikimedia Commons:
+        <a href="https://commons.wikimedia.org/wiki/File:A_Happy_Panda.jpg" target="_blank" rel="noopener">A Happy Panda</a> — Ashley98lee, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Panda_g%C3%A9ant_-_t%C3%AAte_(Ailuropoda_melanoleuca)_(2).jpg" target="_blank" rel="noopener">Panda géant – tête (2)</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Panda_g%C3%A9ant_(Ailuropoda_melanoleuca)_(1).jpg" target="_blank" rel="noopener">Panda géant (1)</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Panda_g%C3%A9ant_(Ailuropoda_melanoleuca)_(3).jpg" target="_blank" rel="noopener">Panda géant (3)</a> — Gzen92, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Ailuropoda_melanoleuca_Xiao_Xiao_220518a.jpg" target="_blank" rel="noopener">Xiao Xiao</a> — 江戸村のとくぞう, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> ·
+        <a href="https://commons.wikimedia.org/wiki/File:Mei_Xiang_Female_Panda_Eating_Bamboo_While_Sitting_06.jpg" target="_blank" rel="noopener">Mei Xiang</a> — Amaury Laporte, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>.
+        Images resized and cropped.</p>
+    </footer>
+  </section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const desktop = matchMedia('(min-width: 901px)').matches;
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- panda mascots with tracking eyes ---------- */
+const pandaSVG = `<svg viewBox="0 0 120 110" aria-hidden="true">
+  <use href="#pandaFace"/>
+  <g class="eye" data-cx="42" data-cy="58"><circle cx="42" cy="58" r="6" fill="#fff"/><circle class="pupil" cx="42" cy="58" r="3.2" fill="#0e0e0e"/></g>
+  <g class="eye" data-cx="78" data-cy="58"><circle cx="78" cy="58" r="6" fill="#fff"/><circle class="pupil" cx="78" cy="58" r="3.2" fill="#0e0e0e"/></g>
+  <ellipse class="lid l" cx="42" cy="58" rx="7" ry="7" fill="#0e0e0e"/>
+  <ellipse class="lid r" cx="78" cy="58" rx="7" ry="7" fill="#0e0e0e"/>
+</svg>`;
+$$('[data-eyes]').forEach(el => el.innerHTML = pandaSVG);
+const pupils = $$('.pupil');
+addEventListener('pointermove', e => {
+  pupils.forEach(p => {
+    const svg = p.ownerSVGElement, r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const g = p.parentNode, cx = +g.dataset.cx, cy = +g.dataset.cy;
+    const sx = r.left + cx / 120 * r.width, sy = r.top + cy / 110 * r.height;
+    const a = Math.atan2(e.clientY - sy, e.clientX - sx), d = Math.min(2.6, Math.hypot(e.clientX - sx, e.clientY - sy) / 40);
+    p.setAttribute('cx', cx + Math.cos(a) * d); p.setAttribute('cy', cy + Math.sin(a) * d);
+  });
+}, { passive: true });
+// the contact button makes the pandas wink
+$('#slide').addEventListener('pointerenter', () => $$('.panda').forEach(p => p.classList.add('wink')));
+$('#slide').addEventListener('pointerleave', () => $$('.panda').forEach(p => p.classList.remove('wink')));
+
+/* ---------- smooth scroll ---------- */
+let lenis = null;
+if (!reduced) {
+  lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  lenis.stop();
+}
+const go = t => lenis ? lenis.scrollTo(t, { duration: 1.8 }) : (typeof t === 'number' ? scrollTo(0, t) : $(t).scrollIntoView());
+$$('[data-to]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); go(a.dataset.to); }));
+$('#toTop').addEventListener('click', () => go(0));
+
+/* ---------- split words ---------- */
+$$('.split').forEach(el => {
+  [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(p => {
+        if (!p) return;
+        if (/^\s+$/.test(p)) f.append(p); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = p; f.append(s); }
+      });
+      n.replaceWith(f);
+    } else n.classList.add('w');
+  });
+});
+
+/* ---------- loader → curtain ---------- */
+// clip-paths must keep the same shape (4 insets + round) so GSAP can interpolate them
+const HERO_FROM = desktop ? 'inset(50% 50% 50% 50% round 999px)' : 'inset(30% 50% 70% 50% round 36px)';
+const HERO_PILL = desktop ? 'inset(22% 34% 22% 34% round 999px)' : 'inset(12% 6% 46% 6% round 36px)';
+const HERO_FULL = 'inset(0% 0% 0% 0% round 0px)';
+const IMG_START = desktop ? { yPercent: 13, scale: 1.25 } : { yPercent: 0, scale: 1 };
+gsap.set('.hero-img', { clipPath: HERO_FROM });
+gsap.set('.hero-img img', IMG_START); // centre the panda's face in the pill
+const countEl = $('#count'), c = { v: 0 };
+const loadTl = gsap.timeline({ paused: true });
+loadTl.to(c, { v: 100, duration: reduced ? .2 : 1.6, ease: 'power2.inOut', onUpdate: () => countEl.textContent = Math.round(c.v) })
+  .to('#loader .lt', { opacity: 0, duration: .3 })
+  .to('#loader .enter', { opacity: 1, duration: .5, onComplete: () => { $('#enter').classList.add('show'); $('#withSound').focus(); } }, '<')
+  .addPause() // wait for the visitor's choice; browsers only allow audio after a click
+  .to('#loader .center', { opacity: 0, scale: .9, duration: .4, ease: 'power2.in' })
+  .to('#loader .half.t', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' }, '<.1')
+  .to('#loader .half.b', { yPercent: 100, duration: 1.1, ease: 'expo.inOut' }, '<')
+  .set('#loader', { display: 'none' })
+  .add(() => { document.body.classList.remove('locked'); lenis?.start(); })
+  .fromTo('.hero-title', { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 1.4, ease: 'expo.out' }, '-=1.0')
+  .fromTo('.hero-img', { clipPath: HERO_FROM }, { clipPath: HERO_PILL, duration: 1.4, ease: 'expo.out' }, '<')
+  .from('.badge > div, .hero-meta > *, nav', { opacity: 0, y: 20, duration: .9, stagger: .08, ease: 'expo.out' }, '<.3');
+Promise.all([document.fonts.ready, new Promise(r => {
+  const img = $('.hero-img img'); img.complete ? r() : (img.onload = img.onerror = r);
+})]).then(() => loadTl.play());
+
+/* ---------- music ---------- */
+const audio = $('#music'), soundBtn = $('#soundBtn');
+let wanted = false, fade = null;
+const syncBtn = () => { soundBtn.setAttribute('aria-pressed', wanted); $('#soundTxt').textContent = wanted ? 'On' : 'Off'; };
+function play(){
+  wanted = true; syncBtn(); audio.volume = 0;
+  audio.play().then(() => { fade?.kill(); fade = gsap.to(audio, { volume: .5, duration: 2.5, ease: 'sine.out' }); })
+    .catch(() => { wanted = false; syncBtn(); });
+}
+function stop(){
+  wanted = false; syncBtn(); fade?.kill();
+  fade = gsap.to(audio, { volume: 0, duration: .7, onComplete: () => audio.pause() });
+}
+soundBtn.addEventListener('click', () => wanted ? stop() : play());
+document.addEventListener('visibilitychange', () => { if (document.hidden) audio.pause(); else if (wanted) audio.play().catch(() => {}); });
+const enterSite = withSound => { $('#enter').classList.remove('show'); if (withSound) play(); loadTl.play(); };
+$('#withSound').addEventListener('click', () => enterSite(true));
+$('#noSound').addEventListener('click', () => enterSite(false));
+
+/* ---------- background flips (panda black & white) ---------- */
+const themes = { paper: { bg: '#f6f2ea', fg: '#0e0e0e' }, ink: { bg: '#0e0e0e', fg: '#f6f2ea' } };
+$$('section[data-bg]').forEach(sec => ScrollTrigger.create({
+  trigger: sec, start: 'top 55%', end: 'bottom 55%',
+  onToggle: s => {
+    if (!s.isActive) return;
+    const t = themes[sec.dataset.bg];
+    gsap.to(document.body, { '--bg': t.bg, '--fg': t.fg, duration: .7, ease: 'power2.out' });
+    document.body.classList.toggle('dark', sec.dataset.bg === 'ink');
+  }
+}));
+
+/* ---------- cursor ---------- */
+const cur = $('.cursor'), curTxt = cur.querySelector('span');
+if (matchMedia('(pointer:fine)').matches) {
+  const qx = gsap.quickTo(cur, 'x', { duration: .3, ease: 'power3' }), qy = gsap.quickTo(cur, 'y', { duration: .3, ease: 'power3' });
+  addEventListener('pointermove', e => { qx(e.clientX); qy(e.clientY); }, { passive: true });
+  $$('[data-cursor]').forEach(el => {
+    el.addEventListener('pointerenter', () => { curTxt.textContent = el.dataset.cursor; cur.classList.add('big'); });
+    el.addEventListener('pointerleave', () => cur.classList.remove('big'));
+  });
+}
+
+/* ---------- counters ---------- */
+$$('[data-count]').forEach(el => {
+  const n = +el.dataset.count, o = { v: 0 };
+  ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () =>
+    gsap.to(o, { v: n, duration: reduced ? 0 : 1.8, ease: 'expo.out', onUpdate: () => el.textContent = String(Math.round(o.v)).padStart(2, '0') }) });
+});
+
+if (!reduced) {
+  /* hero: pinned zoom-through */
+  gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=140%', pin: true, scrub: 1 } })
+    .fromTo('.hero-img', { clipPath: HERO_PILL }, { clipPath: HERO_FULL, ease: 'none', immediateRender: false }, 0)
+    .fromTo('.hero-img img', IMG_START, { yPercent: 0, scale: 1, ease: 'none' }, 0)
+    .to('.hero-title .l', { xPercent: -120, ease: 'none' }, 0)
+    .to('.hero-title .r', { xPercent: 120, ease: 'none' }, 0)
+    .to('.hero-meta, .badge', { opacity: 0, ease: 'none', duration: .3 }, 0)
+    .to('.hero-img .shade', { opacity: 1, ease: 'none', duration: .4 }, .45)
+    .fromTo('.hero-over', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: .35, ease: 'none', immediateRender: false }, .6);
+
+  /* headline line reveals */
+  $$('.h2, .contact-big').forEach(h => gsap.from(h.querySelectorAll('.line-wrap > span'), {
+    yPercent: 110, rotate: 3, duration: 1.2, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: h, start: 'top 82%' } }));
+
+  /* statement words */
+  $$('.split').forEach(el => gsap.to(el.querySelectorAll('.w'), { opacity: 1, stagger: .05, ease: 'none',
+    scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 50%', scrub: true } }));
+
+  /* image curtain reveals + parallax */
+  $$('.portrait, .lean').forEach(f => {
+    gsap.fromTo(f, { clipPath: 'inset(100% 0% 0% 0% round 30px)' }, { clipPath: 'inset(0% 0% 0% 0% round 30px)', duration: 1.4, ease: 'expo.inOut', scrollTrigger: { trigger: f, start: 'top 80%' } });
+    gsap.fromTo(f.querySelector('img'), { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: f, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* generic reveals */
+  gsap.set('.rv', { opacity: 0, y: 60 });
+  ScrollTrigger.batch('.rv', { start: 'top 88%', onEnter: b => gsap.to(b, { opacity: 1, y: 0, rotate: 0, duration: 1.1, ease: 'expo.out', stagger: .1, overwrite: true }) });
+
+  /* bamboo grows */
+  const stalk = $('.bamboo .stalk'), len = 800;
+  gsap.set(stalk, { strokeDasharray: len, strokeDashoffset: len });
+  gsap.set('.bamboo .leaf', { scale: 0 });
+  gsap.timeline({ scrollTrigger: { trigger: '#about', start: 'top 70%', end: 'bottom 60%', scrub: 1 } })
+    .to(stalk, { strokeDashoffset: 0, ease: 'none' })
+    .to('.bamboo .leaf', { scale: 1, stagger: .15, ease: 'back.out(3)', duration: .2 }, .2);
+
+  /* marquee skew */
+  const sk = gsap.quickTo('.marq .skew', 'skewX', { duration: .5, ease: 'power3' });
+  ScrollTrigger.create({ onUpdate: s => sk(gsap.utils.clamp(-12, 12, s.getVelocity() / -300)) });
+
+  /* rizz lines pinned */
+  const lines = $$('.lines p'), n = lines.length;
+  gsap.set(lines, { yPercent: 105, opacity: 0 }); gsap.set(lines[0], { yPercent: 0, opacity: 1 });
+  const rt = gsap.timeline({ scrollTrigger: { trigger: '#rizz', start: 'top top', end: '+=' + n * 70 + '%', pin: true, scrub: 1,
+    onUpdate: s => { $('#rizzN').textContent = String(Math.min(n, Math.floor(s.progress * n) + 1)).padStart(2, '0') + ' / 0' + n; gsap.set('.rizz-bar i', { scaleX: s.progress }); } } });
+  rt.to('#rizz .bg img', { scale: 1, ease: 'none', duration: n }, 0);
+  lines.forEach((l, i) => {
+    if (i === 0) return;
+    rt.to(lines[i - 1], { yPercent: -105, opacity: 0, duration: .5, ease: 'power2.in' }, i - .5)
+      .to(l, { yPercent: 0, opacity: 1, duration: .5, ease: 'power2.out' }, i - .3);
+  });
+
+  /* stacked experience cards */
+  if (desktop) {
+    const cards = $$('.xcard');
+    cards.forEach((card, i) => {
+      if (i === cards.length - 1) return;
+      gsap.fromTo(card, { scale: 1, filter: 'brightness(1)' }, { scale: .9 + i * .02, filter: 'brightness(.75)', ease: 'none',
+        scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 20%', scrub: true } });
+    });
+  }
+
+  /* horizontal projects */
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const tr = $('.htrack'), dist = () => tr.scrollWidth - innerWidth;
+    const tween = gsap.to(tr, { x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.hs', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true } });
+    $$('.pcard').forEach(card => gsap.from(card, { rotate: 4, y: 40, ease: 'none',
+      scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'left 60%', scrub: true } }));
+  });
+
+  /* magnetic slide button */
+  const sl = $('#slide');
+  const mx = gsap.quickTo(sl, 'x', { duration: .5, ease: 'power3' }), my = gsap.quickTo(sl, 'y', { duration: .5, ease: 'power3' });
+  sl.addEventListener('pointermove', e => { const r = sl.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .3); my((e.clientY - r.top - r.height / 2) * .4); });
+  sl.addEventListener('pointerleave', () => { mx(0); my(0); });
+} else {
+  $$('.lines p').forEach(p => p.style.position = 'static'); $('.lines').style.height = 'auto';
+  $$('.portrait, .lean').forEach(f => f.style.clipPath = 'none');
+}
+// triggers created before the pinned sections must be measured after their pin spacing
+ScrollTrigger.sort();
+ScrollTrigger.refresh();
+addEventListener('load', () => ScrollTrigger.refresh());
+</script>
+</body>
+</html>
